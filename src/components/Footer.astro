@@ -1,7 +1,7 @@
 ---
 import { products } from '../data/product';
 import Logo from './Logo.astro';
-import { ArrowUp } from '@lucide/astro';
+import { ArrowUpRight, ArrowUp } from '@lucide/astro';
 ---
 
 <footer class="site-footer">
@@ -10,14 +10,15 @@ import { ArrowUp } from '@lucide/astro';
       <div class="footer-brand">
         <Logo />
         <p>
-          An experimental software company building its own products and taking
-          on freelance projects for clients.
+          Software made by Pruven.
+          <br />
+          Our tools. Your projects.
         </p>
       </div>
       <nav aria-label="Footer">
-        <p class="mono">Sitemap</p>
+        <p class="mono">FIND YOUR WAY</p>
         <ul>
-          {['Products', 'Services', 'Process', 'Studio', 'Contact'].map(
+          {['Products', 'Services', 'Studio', 'Process', 'Contact'].map(
             (link) => (
               <li>
                 <a
@@ -35,42 +36,41 @@ import { ArrowUp } from '@lucide/astro';
         </ul>
       </nav>
       <div>
-        <p class="mono">Products</p>
+        <p class="mono">OUR PRODUCTS</p>
         <ul>
           {products.map((product) => (
             <li>
-              <a href={product.url}>{product.name}</a>
+              <a href={product.url}>
+                {product.name}
+                <ArrowUpRight size={12} />
+              </a>
             </li>
           ))}
         </ul>
       </div>
       <div>
-        <p class="mono">Say hello</p>
-        <ul>
-          <li>
-            <a
-              href="https://cal.com/lossstheaven/hello"
-              data-booking-trigger="hello"
-              aria-haspopup="dialog"
-            >
-              Say hello
-            </a>
-          </li>
-        </ul>
+        <p class="mono">GET IN TOUCH</p>
+        <a
+          class="footer-hello"
+          href="https://cal.com/lossstheaven/hello"
+          data-booking-trigger="hello"
+          aria-haspopup="dialog"
+        >
+          Say hello <ArrowUpRight size={17} />
+        </a>
+        <p class="footer-note">
+          Questions about the studio or one of our products?
+        </p>
       </div>
     </div>
-    <div class="footer-art">
-      <svg class="footer-wordmark" viewBox="0 0 1200 400" aria-hidden="true">
-        <text x="0" y="300" textLength="1195" lengthAdjust="spacingAndGlyphs">
-          pruven
-        </text>
-      </svg>
+    <div class="footer-wordmark" aria-hidden="true">
+      pruven<span>↗</span>
     </div>
     <div class="footer-legal mono">
       <p>© {new Date().getFullYear()} Pruven</p>
-      <p>Experiments &amp; client work</p>
+      <p>Independent software studio.</p>
       <a href="/#top">
-        Back to top <ArrowUp size={14} />
+        Back to top <ArrowUp size={13} />
       </a>
     </div>
   </div>

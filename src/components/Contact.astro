@@ -1,47 +1,90 @@
 ---
-import SectionLabel from './SectionLabel.astro';
-import Heading from './Heading.astro';
+import { ArrowUpRight, CalendarDays, ArrowRight, Check } from '@lucide/astro';
 import Button from './Button.astro';
-import { CalendarDays, ArrowUpRight } from '@lucide/astro';
 interface Props {
   standalone?: boolean;
 }
 const { standalone = false } = Astro.props;
+const Heading = standalone ? 'h1' : 'h2';
 ---
 
-<section id="contact" class="section">
-  <div class="wrap section-pad contact-grid">
-    <div class="contact-copy">
-      <SectionLabel number="05" text="Contact" />
-      <Heading
-        contact
-        as={standalone ? 'h1' : 'h2'}
-        lines={['Let’s build', 'what’s next.']}
-      />
-      <p class="contact-description">
-        Have a project in mind? Let’s talk about what you need built. You can
-        also get in touch about Zeke, rtboard or our software experiments.
-      </p>
-    </div>
-    <div class="contact-booking">
-      <CalendarDays size={28} aria-hidden="true" />
-      <h3>Start with a conversation.</h3>
-      <p>
-        Choose a time to talk about your project, our products, or an idea
-        you’re exploring.
-      </p>
-      <div class="button-row">
+<section
+  id="contact"
+  class:list={[
+    'section',
+    'contact-section',
+    { 'contact-standalone': standalone },
+  ]}
+>
+  <div class="wrap section-pad">
+    <div class="contact-layout">
+      <div class="contact-copy">
+        <p class="eyebrow">
+          {standalone ? 'Contact the studio' : '05 / Contact'}
+        </p>
+        <Heading>
+          Tell us what
+          <br />
+          you’re <span>building.</span>
+        </Heading>
+        <p>
+          A new app, a feature that needs work, or a process you want to
+          simplify. Tell us where you are and what you need help with.
+        </p>
+        <a href="/#work" class="text-link">
+          See our products <ArrowUpRight size={16} />
+        </a>
+      </div>
+      <div class="contact-booking">
+        <div class="booking-icon">
+          <CalendarDays size={24} />
+          <span class="mono">PROJECT INTRODUCTION</span>
+        </div>
+        <h3>
+          Start with
+          <br />a project call.
+        </h3>
+        <p>
+          Bring your goals, questions and any work so far. We’ll discuss the
+          scope and whether Pruven is a good fit.
+        </p>
         <Button booking>Start a project</Button>
         <a
-          class="button button-secondary"
+          class="hello-link"
           href="https://cal.com/lossstheaven/hello"
           data-booking-trigger="hello"
           aria-haspopup="dialog"
         >
-          Say hello <ArrowUpRight size={16} />
+          Something else?{' '}
+          <span>
+            Say hello <ArrowUpRight size={15} />
+          </span>
         </a>
+        <div class="booking-foot mono">
+          <span>
+            <i class="status-dot"></i> Choose a time on Cal.com
+          </span>
+          <ArrowRight size={15} />
+        </div>
       </div>
-      <p class="mono contact-booking-note">Book a time through Cal.com</p>
     </div>
+    {standalone && (
+      <div class="contact-topics">
+        <p class="mono">WHAT CAN WE HELP WITH?</p>
+        <div>
+          {[
+            'A new application',
+            'An existing product',
+            'Zeke or rtboard',
+            'A workflow to automate',
+          ].map((topic) => (
+            <span>
+              <Check size={14} />
+              {topic}
+            </span>
+          ))}
+        </div>
+      </div>
+    )}
   </div>
 </section>

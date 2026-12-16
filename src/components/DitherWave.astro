@@ -1,0 +1,29 @@
+---
+import wave from '../assets/dither-wave.svg?raw';
+import VisualFrame from './VisualFrame.astro';
+interface Props {
+  id: string;
+  animated?: boolean;
+  class?: string;
+}
+const { id, animated = false, class: className } = Astro.props;
+const art = wave.replaceAll('dhw-', `${id}-`);
+---
+
+{animated ? (
+  <VisualFrame
+    id={id}
+    label="dithered wave"
+    kind="hero"
+    class={`dither-decoration ${className || ''}`}
+  >
+    <div class="dither-svg" set:html={art} />
+  </VisualFrame>
+) : (
+  <div
+    class:list={['dither-decoration', 'wave-still', className]}
+    aria-hidden="true"
+  >
+    <div class="dither-svg" set:html={art} />
+  </div>
+)}

@@ -1,46 +1,80 @@
 ---
-import SectionLabel from './SectionLabel.astro';
-const facts = [
-  ['Our products', '2', 'Zeke and rtboard, built by Pruven.'],
-  ['Our approach', 'R&D', 'Exploring ideas through experimental software.'],
-  [
-    'Client work',
-    'Build',
-    'Freelance software development for client projects.',
-  ],
-  [
-    'Available now',
-    'Try them',
-    'Explore Zeke for worktrees and rtboard for ideas.',
-  ],
-];
+import { ArrowUpRight, GitBranch, CodeXml, Layers } from '@lucide/astro';
 ---
 
-<section id="studio" class="section studio">
+<section id="studio" class="section studio-section dh-bgrid">
   <div class="wrap section-pad">
-    <div class="studio-intro">
-      <SectionLabel number="01" text="The studio" />
-      <p class="studio-statement reveal">
-        Pruven is an experimental software company. We build our own products to
-        explore ideas and build custom software for clients.{' '}
-        <span>
-          From Git worktrees with Zeke to an infinite canvas with rtboard, we
-          build tools around ideas worth exploring.
-        </span>
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">03 / The studio</p>
+        <h2>
+          A studio that
+          <br />
+          <span>builds its own.</span>
+        </h2>
+      </div>
+      <p>
+        We work on both sides of a product: deciding what to make, and writing
+        the software that makes it useful.
       </p>
     </div>
-    <ul class="stats product-facts">
-      {facts.map(([label, value, text]) => (
-        <li>
-          <div class="reveal">
-            <p class="mono">{label}</p>
-            <p class="stat-number">
-              {value === '2' ? <span data-count="2">2</span> : value}
-            </p>
-            <p class="stat-description">{text}</p>
-          </div>
-        </li>
-      ))}
-    </ul>
+    <div class="dh-bgrid-grid studio-grid">
+      <article class="dh-bgrid-card dh-bgrid-card--wide studio-main">
+        <div class="studio-symbol" aria-hidden="true">
+          <span>p</span>
+          <i>↗</i>
+        </div>
+        <div>
+          <p class="mono">PRODUCT MAKERS / SOFTWARE DEVELOPERS</p>
+          <h3>
+            We use what we learn.
+            <br />
+            We build what we need.
+          </h3>
+          <p>
+            Zeke and rtboard give us a place to test ideas, make decisions and
+            maintain real software. That work informs our client projects.
+          </p>
+        </div>
+      </article>
+      <article class="dh-bgrid-card studio-small">
+        <div class="studio-number" data-count="2">
+          2
+        </div>
+        <h3>Products we build</h3>
+        <p>
+          Zeke for Git worktrees.
+          <br />
+          rtboard for notes and sketches.
+        </p>
+        <a href="#work" class="text-link">
+          See our products <ArrowUpRight size={15} />
+        </a>
+      </article>
+      <article class="dh-bgrid-card studio-principle">
+        <CodeXml size={24} />
+        <h3>Test an early version</h3>
+        <p>
+          Put an idea into working software so there’s something concrete to try
+          and improve.
+        </p>
+      </article>
+      <article class="dh-bgrid-card studio-principle">
+        <Layers size={24} />
+        <h3>Agree on the essentials</h3>
+        <p>
+          Define what the first version needs to do, and leave the extras for
+          later.
+        </p>
+      </article>
+      <article class="dh-bgrid-card studio-principle">
+        <GitBranch size={24} />
+        <h3>Make the handover useful</h3>
+        <p>
+          Keep the code and documentation clear so the next change is easier to
+          make.
+        </p>
+      </article>
+    </div>
   </div>
 </section>

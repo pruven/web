@@ -1,41 +1,63 @@
 ---
-import SectionLabel from './SectionLabel.astro';
-import Heading from './Heading.astro';
-import Tags from './Tags.astro';
 import { services } from '../data/studio';
-import ServiceVisual from './ServiceVisual.astro';
+import { Scan, CodeXml, Cloud, Sparkles, ArrowUpRight } from '@lucide/astro';
+const icons = {
+  'Product design': Scan,
+  'Web engineering': CodeXml,
+  'Cloud and platforms': Cloud,
+  'Data and AI': Sparkles,
+} satisfies Record<(typeof services)[number]['title'], typeof Scan>;
 ---
 
-<section id="services" class="section">
+<section id="services" class="section services-section dh-features">
   <div class="wrap section-pad">
-    <div class="section-head">
-      <div class="head-title">
-        <SectionLabel number="02" text="Services" />
-        <Heading lines={['Your idea.', 'Built together.']} />
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">02 / Client work</p>
+        <h2>
+          Design to
+          <br />
+          <span>production.</span>
+        </h2>
       </div>
-      <p class="section-description reveal">
-        We build custom software for clients. From design and development to
-        deployment, the work starts with what you need to build.
-      </p>
+      <div>
+        <p>
+          Building something new or improving an existing product? We can help
+          with the interface, application and infrastructure.
+        </p>
+        <a href="/contact" class="text-link">
+          Discuss your project <ArrowUpRight size={16} />
+        </a>
+      </div>
     </div>
-    <ul class="services-grid">
-      {services.map((service, i) => (
-        <li class="service-card">
-          <div class="service-visual">
-            <ServiceVisual
-              kind={service.art}
-              id={`service-visual-${i}`}
-              label={`${service.title.toLowerCase()} animation`}
-            />
-            <span class="mono">0{i + 1}</span>
-          </div>
-          <div class="service-body">
+    <div class="service-grid dh-features-grid">
+      {services.map((service, i) => {
+        const Icon = icons[service.title];
+        return (
+          <article class="service-card">
+            <div class="service-top">
+              <i>
+                <Icon size={18} />
+              </i>
+              <span class="mono">0{i + 1}</span>
+            </div>
             <h3>{service.title}</h3>
             <p>{service.description}</p>
-            <Tags tags={service.tags} />
-          </div>
-        </li>
-      ))}
-    </ul>
+            <ul>
+              {service.tags.map((tag) => (
+                <li>{tag}</li>
+              ))}
+            </ul>
+            <a
+              class="service-link"
+              href="/contact"
+              aria-label={`Discuss ${service.title.toLowerCase()}`}
+            >
+              <ArrowUpRight size={19} />
+            </a>
+          </article>
+        );
+      })}
+    </div>
   </div>
 </section>
