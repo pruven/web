@@ -1,80 +1,40 @@
-# Pruven Studio — Astro recreation
+# Pruven Studio
 
-Pruven is an experimental software company that builds its own products and takes on freelance software projects for clients. Its current products are Zeke and rtboard.
+Pruven is an independent software company building its own products and custom software for clients. This Astro site presents Zeke, rtboard, the studio’s services and its project booking options.
 
-This website is a standalone recreation of [the Onda reference](https://onda-template.modulify.website/), built with Astro, TypeScript, Tailwind CSS v4, GSAP ScrollTrigger, Motion, and Lucide. Native Astro components render all page content. The core pages require no React, hydration islands, Modulify dependencies or remote runtime assets. Project booking loads Cal.com’s official embed on demand.
-
-## Run with Bun
+## Development
 
 ```sh
 bun install --frozen-lockfile
 bun run dev
-```
-
-Open `http://localhost:4321`.
-
-```sh
-bun run check   # Astro and TypeScript diagnostics
-bun run build   # Checks, static pages, and optimized images → dist/
-bun run preview # Serve the production build
-bunx playwright install chromium
+bun run build
 bun run test
 ```
 
-The project uses Astro's supported Node runtime (Node 22.12+; Node 24+ recommended), with Bun as the package manager and task runner. Versions are pinned by `bun.lock`.
+Development runs at `http://localhost:4321`. The build checks Astro and TypeScript, then generates both `/` and `/contact/` in `dist/`. Playwright runs against the production build and starts its own test server. Install Chromium with `bunx playwright install chromium` if needed.
 
-## Production configuration
+Set `SITE_URL` in `.env` before a production build to configure canonical URLs, social URLs, robots.txt and the sitemap. Deploy `dist/` to a static host.
 
-Copy `.env.example` to `.env` and set `SITE_URL` to the deployment's public origin before building. This controls canonical URLs, Open Graph URLs, robots.txt, and sitemap.xml. Deploy `dist/` to any static host. Both `/` and `/contact/` are generated.
+## Design
 
-Contact uses the Cal.com booking popups described below. No contact backend or messaging configuration is required.
+The site uses a white and cobalt-blue visual system built around the [Dithered wave](https://designs.here/designs/dither-wave/) retrieved through the designs.here MCP server. The animated wave rises from the white hero; dot patterns carry into product surfaces, the studio, contact section and footer.
 
-Pruven has two products: [Zeke](https://zeke.pruven.top/), a Git hook that copies missing, ignored environment files into new worktrees, and [rtboard](https://rtboard.pruven.top/), an infinite canvas for notes, drawings, links and playable media embeds. rtboard stores boards locally and supports shareable HTML and editable board exports; its source is available on [GitHub](https://github.com/pruven/rtboard). The template’s fictional clients, projects, statistics, testimonial, founding date, address, and phone number have been removed. The product section shows a native HTML terminal with documented Bun installation commands and a copy button.
+- `src/assets/dither-wave.svg`: the original inline wave artwork.
+- `src/styles/designs-here/dither-wave.css`: the original component styles.
+- `src/components/DitherWave.astro`: scoped SVG identifiers and an accessible animation control.
+- `src/styles/global.css`: the white palette, typography, layouts and responsive adaptations.
 
-## Structure
+The design is used under the [designs.here licence](https://designs.here/licence/), which allows use in this site. Earlier designs.here section styles remain available as source references but are not loaded.
 
-- `src/components/`: individual sections, navigation, buttons, typography, tags, and SVG illustrations.
-- `src/data/studio.ts`: typed service and process content.
-- `src/styles/global.css`: reference-derived dimensions, typography, colors, responsive grids, and interaction styles.
-- `src/components/HeroVisual.astro`: the supplied GradientASCII effect as a full-bleed hero background with soft vertical fades.
-- `src/components/ServiceVisual.astro`: Micro Slats, Pattern Waves, Ghost Fibers and CRT Warp effect slots with static SVG fallbacks.
-- `src/components/VisualFrame.astro`: shared accessible motion controls.
-- `src/components/GradientASCII.astro`: reusable shader container with a static ASCII fallback.
-- `src/vendor/gradient-ascii.js`: native DOM adaptation of the user-supplied React Bits shader, with no React dependency.
-- `src/scripts/gradient-ascii.ts`: mounts and disposes the hero renderer.
-- `src/scripts/service-effects.ts`: lazily loads the four service renderers, cleans up GPU resources and remounts stills when reduced motion changes.
-- `src/vendor/scene-scheduler.ts`: shared renderer scheduling, pause control and frame-rate cap.
-- `src/scripts/visuals.ts`: visibility, pause/resume, and reduced-motion handling for native CSS animations.
-- `src/scripts/site.ts`: GSAP reveals and counts, Motion mobile navigation, accessible menu state, and booking behavior.
-- `src/data/product.ts`: both products, their URLs and descriptions, and Zeke’s copyable installation commands.
-- `public/fonts/`: self-hosted, Latin-subset WOFF2 fonts.
-- `public/licenses/`: font licenses and provenance.
-- `tests/`: Playwright checks for breakpoints, navigation, Zeke links and clipboard behavior, Cal.com booking, asset independence, and reduced motion.
-- `inspection/`: reference and local screenshots, measurements, and visual review notes.
+Host Grotesk and DM Mono are self-hosted; their SIL OFL licences are in `public/licenses/`. Icons are Lucide. Product interfaces are native HTML and CSS. There are no remote font, image or shader requests on page load. The wave has a pause control and stops for reduced motion. It renders without JavaScript.
 
-## Visual verification
+## Content and interactions
 
-With the local site running:
+- `src/components/`: homepage sections, shared navigation, footer and contact section.
+- `src/data/product.ts`: product descriptions, destinations and Zeke installation commands.
+- `src/data/studio.ts`: service and process content.
+- `src/scripts/site.ts`: clipboard, accessible mobile menu behavior and wave motion controls.
+- `src/scripts/booking.ts`: Cal.com’s lazy-loaded booking popup and direct-link fallback.
+- `tests/`: responsive layout, local assets, product links, clipboard, navigation, reduced motion and booking checks.
 
-```sh
-bun run test:visual
-bun run test:visual --reference
-```
-
-The second command inspects the live reference using Playwright and captures both versions. Screenshots cover 1440×900, 768×1024, and 390×844, with individual sections, full pages, section dimensions, font state, and browser errors. To capture another local port, set `CAPTURE_URL=http://localhost:4322`.
-
-Motion respects `prefers-reduced-motion` and pauses off-screen scenes and hidden tabs. Every animated scene has a keyboard-accessible pause button. The hero uses one WebGL2 canvas with pointer scrambling and click waves, capped at 30 fps and 1 DPR. Its static ASCII fallback stays visible without JavaScript or WebGL; service cards use the actual React Bits WebGL renderers with static SVG fallbacks. Renderers mount on viewport entry and release their contexts on exit; the hero also releases its offscreen context. Reduced motion renders a single still frame. The footer is a solid typographic wordmark. Native anchor scrolling matches the reference without adding Lenis. The product terminal stays readable without JavaScript.
-
-## Assets and fidelity
-
-Host Grotesk and DM Mono are licensed under SIL OFL 1.1. The matching Latin subsets are stored locally; license files are included. Lucide icons use the ISC license. No stock photography is used in the current product presentation. No reference photographs or proprietary animation implementations are redistributed.
-
-React Bits components are used within this website under the MIT + Commons Clause license; attribution and the full terms are in `public/licenses/react-bits.txt`. Their shader source is adapted to native DOM mounts, with OGL used for Micro Slats and Pattern Waves. No React runtime is installed.
-
-The layout follows the reference, with the user-supplied GradientASCII hero, Micro Slats, Pattern Waves, Ghost Fibers and CRT Warp service cards, and a solid footer wordmark. Every animated scene has a pause button, and the service renderers are capped at 30 fps and native pixel density. The product content and replacement artwork intentionally differ; animated frames cannot have an exact pixel identity. The reference's third-party editor badge is omitted. See `inspection/REPORT.md` for the measured comparison and validation results.
-
-## Project booking
-
-All “Start a project” links open the Cal.com popup for `https://cal.com/lossstheaven/15min`, following [Cal.com’s embed instructions](https://cal.com/help/embedding/embed-instructions). `src/scripts/booking.ts` loads the official `https://app.cal.com/embed/embed.js` only after a click and reuses it on subsequent clicks. The popup uses a light theme and Pruven’s blue accent. The normal booking link works without JavaScript, with modified clicks, or if loading the embed fails. The mobile menu closes before the popup opens. No API key is required.
-
-“Say hello” links in the footer, contact section and mobile menu use the same popup integration with `https://cal.com/lossstheaven/hello`.
+The site retains the real Zeke and rtboard links and Cal.com destinations. There are no invented customer names, testimonials, pricing or performance statistics. The product interfaces demonstrate the documented workflows. Previous visual-effect source files remain available but are not loaded by the redesigned pages.

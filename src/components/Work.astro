@@ -1,93 +1,150 @@
 ---
-import SectionLabel from './SectionLabel.astro';
-import Heading from './Heading.astro';
-import Tags from './Tags.astro';
-import Button from './Button.astro';
-import { Copy, ArrowUpRight } from '@lucide/astro';
-import RTBoardProduct from './RTBoardProduct.astro';
-import { product } from '../data/product';
+import { product, rtboard } from '../data/product';
+import {
+  ArrowUpRight,
+  Copy,
+  MousePointer2,
+  Hand,
+  Type,
+  Pencil,
+  Square,
+  StickyNote,
+  Plus,
+  Minus,
+  Link,
+  Play,
+} from '@lucide/astro';
 ---
 
-<section id="work" class="section">
+<section id="work" class="section products-section">
   <div class="wrap section-pad">
-    <div class="section-head work-head">
-      <div class="head-title">
-        <SectionLabel number="03" text="Our products" />
-        <Heading lines={['Small tools.', 'Less friction.']} />
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">01 / Our products</p>
+        <h2>
+          Our own
+          <br />
+          <span>software.</span>
+        </h2>
       </div>
-      <p class="section-description reveal">
-        Our experiments become tools you can use. Zeke handles environment files
-        for Git worktrees. rtboard gives your ideas an infinite canvas.
+      <p>
+        Two tools for different kinds of work: setting up a development
+        environment and collecting ideas on a canvas.
       </p>
     </div>
-    <article class="zeke-product" aria-labelledby="zeke-title">
-      <div
-        class="zeke-terminal"
-        aria-label="Zeke installation and example output"
-      >
-        <div class="terminal-bar">
-          <span class="terminal-dots" aria-hidden="true">
-            <i></i>
-            <i></i>
-            <i></i>
-          </span>
-          <span>zeke / terminal</span>
-          <button
-            type="button"
-            class="copy-install"
-            data-copy-install
-            aria-label="Copy Zeke installation commands"
-          >
-            <Copy size={16} />
-            <span>Copy install</span>
-          </button>
-        </div>
-        <div class="terminal-content">
-          <p class="terminal-comment"># Add Zeke to your project</p>
-          <pre><code><span class="terminal-prompt">$</span> bun add --dev @pruven/zeke
-<span class="terminal-prompt">$</span> bun --bun zeke install</code></pre>
-          <p class="terminal-comment"># Create your next worktree</p>
-          <pre><code><span class="terminal-prompt">$</span> git worktree add ../my-feature -b my-feature</code></pre>
-          <div class="terminal-output">
-            <p>
-              <span>zeke:</span> copied ".env"
-            </p>
-            <p>
-              <span>zeke:</span> copied "apps/api/.env.local"
-            </p>
+    <div class="product-grid">
+      <article class="product-card zeke-product">
+        <div class="product-art zeke-art">
+          <div class="zeke-emblem" aria-hidden="true">
+            z<span>↗</span>
           </div>
-          <p class="terminal-result">
-            <i aria-hidden="true"></i>Environment files, ready to go.
-          </p>
+          <div class="install-block">
+            <div class="install-top mono">
+              <span>INSTALL ZEKE</span>
+              <button
+                type="button"
+                data-copy-install
+                aria-label="Copy Zeke installation commands"
+              >
+                <Copy size={15} />
+              </button>
+            </div>
+            <pre><code><span>$</span> bun add --dev @pruven/zeke
+<span>$</span> bun --bun zeke install</code></pre>
+          </div>
+          <p
+            class="sr-only"
+            data-copy-status
+            role="status"
+            aria-live="polite"
+          ></p>
         </div>
-        <p
-          class="copy-status"
-          role="status"
-          aria-live="polite"
-          data-copy-status
-        ></p>
-      </div>
-      <div class="zeke-copy">
-        <p class="mono">Pruven / Developer tools</p>
-        <h3 id="zeke-title">{product.name}</h3>
-        <p class="zeke-tagline">
-          Environment files.
-          <br />
-          In every worktree.
-        </p>
-        <p class="zeke-description">{product.description}</p>
-        <Tags tags={product.tags} />
-        <ul class="zeke-features">
-          <li>Copies missing files without overwriting existing ones</li>
-          <li>Preserves nested folders</li>
-          <li>Logs filenames, never file contents</li>
-        </ul>
-        <Button href={product.url}>View Zeke</Button>
-        <a class="zeke-docs mono" href={product.url}>
-          Installation and documentation <ArrowUpRight size={14} />
-        </a>
-      </div>
-    </article>
-    <RTBoardProduct />
+        <div class="product-copy">
+          <div class="product-title">
+            <h3>Zeke</h3>
+            <span class="pill">Developer tools</span>
+          </div>
+          <p>New worktree. Same environment.</p>
+          <p class="product-description">{product.description}</p>
+          <a class="text-link" href={product.url}>
+            View Zeke <ArrowUpRight size={17} />
+          </a>
+        </div>
+      </article>
+      <article class="product-card rtboard-product">
+        <div
+          class="product-art board-art"
+          role="img"
+          aria-label="rtboard infinite canvas with notes, drawings, links and media"
+        >
+          <div class="board-top">
+            <b>
+              rtboard<span> / Project notes</span>
+            </b>
+            <span>•••</span>
+          </div>
+          <div class="board-canvas">
+            <div class="board-note">
+              <span class="mono">RELEASE PLAN</span>
+              <p>
+                Map the
+                <br />
+                next release.
+              </p>
+              <span>Notes, references and a first draft.</span>
+            </div>
+            <div class="board-link">
+              <Link size={17} />
+              <span>
+                Project references
+                <br />
+                <b>Keep the context close.</b>
+              </span>
+              <ArrowUpRight size={13} />
+            </div>
+            <div class="board-media">
+              <Play size={23} fill="currentColor" />
+              <span class="mono">Watch the walkthrough</span>
+            </div>
+            <svg class="board-line" viewBox="0 0 500 300" aria-hidden="true">
+              <path
+                d="M170 110C330 60 210 230 330 205M316 197L332 205L316 213"
+                fill="none"
+                stroke="#668af5"
+                stroke-width="2"
+              />
+            </svg>
+            <div class="board-tools" aria-hidden="true">
+              {[MousePointer2, Hand, Type, Pencil, Square, StickyNote].map(
+                (Icon) => (
+                  <span>
+                    <Icon size={15} />
+                  </span>
+                ),
+              )}
+            </div>
+            <div class="board-zoom mono">
+              <Minus size={11} /> 100% <Plus size={11} />
+            </div>
+          </div>
+        </div>
+        <div class="product-copy">
+          <div class="product-title">
+            <h3>rtboard</h3>
+            <span class="pill">Creative tools</span>
+          </div>
+          <p>Notes, links and sketches. One canvas.</p>
+          <p class="product-description">{rtboard.description}</p>
+          <div class="product-links">
+            <a class="text-link" href={rtboard.url}>
+              Open rtboard <ArrowUpRight size={17} />
+            </a>
+            <a class="subtle-link" href={rtboard.repository}>
+              Source on GitHub <ArrowUpRight size={13} />
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
