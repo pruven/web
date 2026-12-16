@@ -25,6 +25,30 @@ for (const width of [1440, 1024, 820, 768, 390]) {
       await page.goto(route);
       await page.evaluate(() => document.fonts.ready);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      const requiredSections =
+        route === '/'
+          ? ['top', 'work', 'services', 'studio', 'process', 'contact']
+          : ['contact'];
+      for (const id of requiredSections) {
+        const section = page.locator(`#${id}`);
+        await expect(section).toBeVisible();
+        await expect(section.getByRole('heading').first()).toBeVisible();
+        const bounds = await section.boundingBox();
+        expect(bounds?.height).toBeGreaterThan(100);
+      }
+      if (route === '/') {
+        const hero = page.locator('#top');
+        await expect(
+          hero.getByRole('heading', { level: 1 }),
+        ).toHaveAccessibleName('We make software.');
+        const action = hero.getByRole('link', { name: 'Start a project' });
+        await expect(action).toBeInViewport();
+        const bounds = await action.boundingBox();
+        expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(
+          page.viewportSize()!.height,
+        );
+        await expect(hero.locator('.dh-wave-art')).toBeVisible();
+      }
       expect(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth,
@@ -152,6 +176,10 @@ test('installation commands copy and announce clipboard failure', async ({
   await expect(page.locator('[data-copy-status]')).toContainText(
     'commands copied',
   );
+  await expect(page.locator('[data-copy-status]')).toBeInViewport();
+  expect(
+    (await page.locator('[data-copy-status]').boundingBox())!.height,
+  ).toBeGreaterThan(14);
   expect(
     await page.evaluate(() => (window as Window & { copied?: string }).copied),
   ).toBe('bun add --dev @pruven/zeke\nbun --bun zeke install');
@@ -168,11 +196,21 @@ test('installation commands copy and announce clipboard failure', async ({
   await expect(page.locator('[data-copy-status]')).toContainText(
     'Select the commands',
   );
+  await expect(page.locator('[data-copy-status]')).toBeInViewport();
+  expect(
+    (await page.locator('[data-copy-status]').boundingBox())!.height,
+  ).toBeGreaterThan(14);
 });
 
 test('reduced motion keeps the entire page visible', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
+  const visuals = page.locator('[data-visual-motion]');
+  await expect(visuals).not.toHaveCount(0);
+  for (const visual of await visuals.all()) {
+    await expect(visual).toHaveAttribute('data-motion-state', 'still');
+    await expect(visual.locator('[data-visual-pause]')).toBeHidden();
+  }
   for (const heading of await page.locator('h1,h2,h3').all()) {
     await heading.scrollIntoViewIfNeeded();
     await expect(heading).toBeVisible();
@@ -213,3 +251,16 @@ for (const width of [1440, 390]) {
     );
   });
 }
+
+test('wave colors inherit the decoration accent instead of the hero accent', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const wave = page.locator('#hero-wave');
+  const middleStop = wave.locator('.dh-wave-mid');
+  await expect(middleStop).toHaveCSS('stop-color', 'rgb(52, 93, 245)');
+  await wave.evaluate((element) =>
+    element.style.setProperty('--dh-accent', '#12735f'),
+  );
+  await expect(middleStop).toHaveCSS('stop-color', 'rgb(18, 115, 95)');
+});

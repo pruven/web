@@ -559,6 +559,14 @@ svg {
   overflow: auto;
   color: #2e3a52;
 }
+.copy-status {
+  margin: 0;
+  color: #425170;
+  font: 400 11px/1.5 var(--font-mono);
+}
+.copy-status:not(:empty) {
+  padding: 0 14px 12px;
+}
 .install-block code span {
   color: var(--accent);
 }

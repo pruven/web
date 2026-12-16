@@ -1,5 +1,4 @@
 .dh-wave {
-  --dh-wave-colour: var(--dh-accent, #2563ff);
   position: relative;
   overflow: hidden;
   min-height: 600px;
@@ -9,6 +8,7 @@
   line-height: 1.5;
 }
 .dh-wave-art {
+  --dh-wave-colour: var(--dh-accent, #2563ff);
   position: absolute;
   inset: 0 0 auto;
   width: 100%;

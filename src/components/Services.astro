@@ -1,7 +1,12 @@
 ---
 import { services } from '../data/studio';
 import { Scan, CodeXml, Cloud, Sparkles, ArrowUpRight } from '@lucide/astro';
-const icons = [Scan, CodeXml, Cloud, Sparkles];
+const icons = {
+  'Product design': Scan,
+  'Web engineering': CodeXml,
+  'Cloud and platforms': Cloud,
+  'Data and AI': Sparkles,
+} satisfies Record<(typeof services)[number]['title'], typeof Scan>;
 ---
 
 <section id="services" class="section services-section dh-features">
@@ -27,7 +32,7 @@ const icons = [Scan, CodeXml, Cloud, Sparkles];
     </div>
     <div class="service-grid dh-features-grid">
       {services.map((service, i) => {
-        const Icon = icons[i];
+        const Icon = icons[service.title];
         return (
           <article class="service-card">
             <div class="service-top">

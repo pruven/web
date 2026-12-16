@@ -136,7 +136,9 @@
   border-radius: 12px;
   background: var(--dh-raised, #fff);
   color: var(--dh-fg, #171717);
-  font: 500 20px/1 inherit;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1;
   font-family: inherit;
   box-shadow: 0 0 0 0.5px var(--dh-edge, #d6d6d2), 0 2px 0 rgb(23 23 23 / 0.1), 0 3px 4px -2px rgb(23 23 23 / 0.2);
 }
